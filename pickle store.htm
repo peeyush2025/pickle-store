@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grandma's Pickles</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+}
+
+header{
+    background:#ff6b35;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.content{
+    padding:15px;
+}
+
+h3{
+    margin-bottom:10px;
+}
+
+select,
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1ebc59;
+}
+
+.price{
+    font-weight:bold;
+    color:#ff6b35;
+    margin:10px 0;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🥒 Grandma's Pickles Store</h1>
+    <p>Fresh Homemade Pickles</p>
+</header>
+
+<div class="products">
+
+    <!-- Mango Pickle -->
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1625944525533-473f1d0d54f4?w=800" alt="Mango Pickle">
+
+        <div class="content">
+
+            <h3>Mango Pickle</h3>
+
+            <select class="weight">
+                <option value="100g - ₹50">100g - ₹50</option>
+                <option value="250g - ₹120">250g - ₹120</option>
+                <option value="500g - ₹220">500g - ₹220</option>
+                <option value="750g - ₹320">750g - ₹320</option>
+                <option value="1kg - ₹400">1kg - ₹400</option>
+            </select>
+
+            <input type="text" class="name" placeholder="Your Name">
+
+            <input type="tel" class="phone" placeholder="Mobile Number">
+
+            <textarea class="address" placeholder="Delivery Address"></textarea>
+
+            <button onclick="order(this,'Mango Pickle')">
+                Order on WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Lemon Pickle -->
+    <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=800" alt="Lemon Pickle">
+
+        <div class="content">
+
+            <h3>Lemon Pickle</h3>
+
+            <select class="weight">
+                <option value="100g - ₹40">100g - ₹40</option>
+                <option value="250g - ₹100">250g - ₹100</option>
+                <option value="500g - ₹180">500g - ₹180</option>
+                <option value="750g - ₹270">750g - ₹270</option>
+                <option value="1kg - ₹350">1kg - ₹350</option>
+            </select>
+
+            <input type="text" class="name" placeholder="Your Name">
+
+            <input type="tel" class="phone" placeholder="Mobile Number">
+
+            <textarea class="address" placeholder="Delivery Address"></textarea>
+
+            <button onclick="order(this,'Lemon Pickle')">
+                Order on WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function order(button, product){
+
+    const card = button.closest(".card");
+
+    const weight = card.querySelector(".weight").value;
+    const name = card.querySelector(".name").value;
+    const phone = card.querySelector(".phone").value;
+    const address = card.querySelector(".address").value;
+
+    if(!name || !phone || !address){
+        alert("Please fill all details.");
+        return;
+    }
+
+    const adminNumber = "+918099653999"; // Replace with your WhatsApp number
+
+    const message =
+`🛒 NEW PICKLE ORDER
+
+Product: ${product}
+Quantity: ${weight}
+
+Customer Name: ${name}
+Phone: ${phone}
+
+Address:
+${address}`;
+
+    window.open(
+        `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
